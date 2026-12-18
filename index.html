@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treino do S</title>
-<meta name="claude:search" content="Jogo infantil de treino de fala para o som do S, em português. A criança escolhe uma fase, ouve sílabas, palavras e frases faladas pelo aparelho e repete; um adulto marca acertou, quase ou de novo, e ela ganha estrelas. Visual de lagoa ensolarada com um sapinho mascote, botões grandes, figuras para cada palavra. Parecido com um caderno de exercícios de fonoaudiologia transformado em joguinho.">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff6e0,#0c2329);--ink:light-dark(#163039,#f3efe2);--soft:light-dark(#5b6f74,#a9bcbf);--card:light-dark(#ffffff,#123841);--line:light-dark(#f0dfb4,#21505b);--water:light-dark(#0d93aa,#0a5a6a);--water2:light-dark(#36b8c9,#0e7486);--red:#ef4a3f;--sun:#ffc63a;--leaf:#4cae4f;--leafd:#2f8a3a}
+:root{color-scheme:light dark;--bg:light-dark(#fff6e0,#0c2329);--ink:light-dark(#163039,#f3efe2);--soft:light-dark(#5b6f74,#a9bcbf);--card:light-dark(#ffffff,#123841);--line:light-dark(#f0dfb4,#21505b);--water:light-dark(#0d93aa,#0a5a6a);--water2:light-dark(#36b8c9,#0e7486);--claro:light-dark(#fff8e3,#163f48);--chip:light-dark(#fff3cf,#1d4a55);--aqua:light-dark(#0b7f93,#7fd6e3);--red:#ef4a3f;--sun:#ffc63a;--leaf:#4cae4f;--leafd:#2f8a3a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff6e0;--ink:#163039;--soft:#5b6f74;--card:#fff;--line:#f0dfb4;--water:#0d93aa;--water2:#36b8c9;--claro:#fff8e3;--chip:#fff3cf;--aqua:#0b7f93}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:18px;min-height:48px}
-button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+button:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .band{padding-block:clamp(20px,4vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:900px;margin:0 auto}
 /* topo */
@@ -47,7 +48,6 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .etapas button{width:100%;background:var(--card);border:2px solid var(--line);font-size:14px;font-weight:800;padding:6px 4px;line-height:1.15;color:var(--soft)}
 .etapas .at button{background:var(--sun);border-color:var(--sun);color:#163039}
 .etapas .ok button{border-color:var(--leaf);color:var(--leafd)}
-.pede{font-family:"Baloo 2",sans-serif;font-size:24px;text-align:center;margin:4px 0 8px}
 .card{background:var(--card);border:4px solid var(--line);border-radius:28px;min-height:260px;display:grid;place-items:center;align-content:center;gap:8px;padding:20px;text-align:center}
 .card .pic{font-size:clamp(84px,18vw,120px);line-height:1.1}
 .card .pic svg{width:clamp(100px,22vw,140px);height:auto}
@@ -57,7 +57,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .fr{font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(26px,5.5vw,38px);line-height:1.25;letter-spacing:0;max-width:20ch}
 .r{color:var(--red)}
 .comp{line-height:1.6}
-.vazio{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;min-width:2.6em;margin:4px .2em;padding:6px 10px;border:4px dashed var(--sun);border-radius:20px;background:light-dark(#fff8e3,#163f48);line-height:1}
+.vazio{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;min-width:2.6em;margin:4px .2em;padding:6px 10px;border:4px dashed var(--sun);border-radius:20px;background:var(--claro);line-height:1}
 .vazio.cheio{border-style:solid;border-color:var(--leaf)}
 .vpic{font-size:clamp(64px,14vw,92px);line-height:1.05}
 .vpic svg{width:clamp(76px,16vw,110px);height:auto;display:block}
@@ -68,16 +68,35 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .dots i.f{background:var(--leaf)}.dots i.a{background:var(--sun);transform:scale(1.3)}
 .acoes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .ouvir{background:var(--water);color:#fff;font-weight:800;font-size:20px;padding:0 26px;min-height:58px}
-.mostrar{background:var(--card);border:3px solid var(--water);color:var(--water);font-weight:800;font-size:18px;padding:0 20px}
-.dica{display:flex;gap:10px;align-items:center;justify-content:center;margin:14px 0 0;font-weight:800;color:var(--soft);text-align:left}
-.dica svg{flex:none;width:42px;height:42px}
+.mostrar{background:var(--card);border:3px solid var(--aqua);color:var(--aqua);font-weight:800;font-size:18px;padding:0 20px}
 .lbl{text-align:center;color:var(--soft);font-size:14px;font-weight:800;margin:22px 0 6px}
 .marca{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 .marca button{font-weight:800;font-size:18px;min-height:60px;padding:4px}
 .m-ok{background:var(--leaf);color:#fff}
+.m-ok.brilha{box-shadow:0 0 0 5px var(--sun);animation:pulsa 1s ease-in-out 3}
 .m-q{background:var(--sun);color:#163039}
 .m-n{background:var(--card);border:3px solid var(--line)}
-.aviso{background:var(--sun);color:#163039;border-radius:14px;padding:10px 14px;font-weight:700;margin-top:12px;font-size:15px}
+/* erro e dicas */
+.erro{background:var(--claro);border:4px solid var(--sun);border-radius:24px;padding:16px 18px;margin-top:12px;display:grid;gap:8px;text-align:center}
+.erro h3{font-size:26px}
+.eq{margin:0;color:var(--soft);font-weight:800}.eq b{color:var(--red)}
+.ed{margin:0 auto;font-size:20px;font-weight:800;line-height:1.35;max-width:34ch}
+.ea{margin:4px 0 0;font-size:15px;color:var(--soft);text-align:left}
+.pergunta{margin-top:12px;background:var(--card);border:3px solid var(--sun);border-radius:22px;padding:12px}
+.pergunta p{margin:0 0 8px;text-align:center;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{background:var(--chip);border:2px solid var(--line);font-weight:800;padding:6px 14px;font-size:16px}
+.ajuda{margin:14px auto 0;max-width:640px}
+.ajuda summary{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:800;color:var(--soft);cursor:pointer;min-height:48px;list-style:none;border-radius:16px}
+.ajuda summary::-webkit-details-marker{display:none}
+.ajuda summary svg{flex:none;width:42px;height:42px}
+.ajuda summary u{text-underline-offset:3px}
+.ajuda[open] summary{color:var(--ink)}
+.passos{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;margin-top:6px}
+.passos ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.boca{width:100%;height:auto;display:block}
+.nota{font-size:14px;color:var(--soft);margin:10px 4px 0}
+.nota a{color:inherit}
 /* fim */
 .fim{text-align:center;display:grid;justify-items:center;gap:10px}
 .fim h2{font-size:clamp(36px,7vw,52px)}
@@ -92,14 +111,12 @@ body:not([data-tela=home]) .top{display:none}
 .balao span{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:8px 14px;font-weight:800;font-size:18px;line-height:1.3}
 .pop{position:fixed;left:50%;top:40%;font-size:120px;color:var(--sun);pointer-events:none;transform:translate(-50%,-50%);animation:pop .9s ease-out forwards;text-shadow:0 4px 0 rgba(0,0,0,.12)}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}30%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-110%) scale(.9);opacity:0}}
-@media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}}
 .falar{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;font-size:20px;padding:0 22px}
 .falar svg{width:24px;height:24px}
 .falar.on{background:var(--leaf);animation:pulsa 1s ease-in-out infinite}
 @keyframes pulsa{50%{transform:scale(1.07)}}
-@media(prefers-reduced-motion:reduce){.falar.on{animation:none}}
-@media(prefers-reduced-motion:reduce){.chuva{display:none}.dots i.a{transform:none}}
-@media(max-width:560px){.top .wrap{grid-template-columns:minmax(0,1fr) 120px}.bal:after{display:none}.marca{grid-template-columns:1fr 1fr}.m-ok{grid-column:1/-1}.etapas button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:0}.falar.on,.m-ok.brilha{animation:none}.chuva{display:none}.dots i.a{transform:none}}
+@media(max-width:560px){.top .wrap{grid-template-columns:minmax(0,1fr) 120px}.bal:after{display:none}.marca{grid-template-columns:1fr 1fr}.m-ok{grid-column:1/-1}.etapas button{font-size:12px}.passos{grid-template-columns:minmax(0,1fr)}.boca{max-width:170px;margin:auto}}
 </style>
 </head>
 <body>
@@ -137,6 +154,7 @@ body:not([data-tela=home]) .top{display:none}
 const SAC='<svg viewBox="0 0 120 120" aria-label="saci"><path d="M30 52c6-34 50-44 74-30-8 4-12 12-10 22z" fill="#e2453c"/><circle cx="60" cy="70" r="34" fill="#8a5a3c"/><path d="M26 56c20-8 52-8 70-2" stroke="#b8322b" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="68" r="5" fill="#163039"/><circle cx="72" cy="68" r="5" fill="#163039"/><path d="M46 84c8 8 20 8 28 0" stroke="#163039" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 const CIN='<svg viewBox="0 0 120 120" aria-label="cinto"><rect x="6" y="46" width="108" height="28" rx="8" fill="#9a5b2e"/><rect x="6" y="52" width="108" height="4" fill="#b87440"/><rect x="40" y="38" width="34" height="44" rx="6" fill="none" stroke="#c9ccd1" stroke-width="7"/><rect x="54" y="56" width="22" height="8" rx="3" fill="#c9ccd1"/><circle cx="92" cy="60" r="3" fill="#5e3618"/><circle cx="104" cy="60" r="3" fill="#5e3618"/></svg>';
 const SORRI='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffc63a"/><circle cx="17" cy="19" r="3" fill="#163039"/><circle cx="31" cy="19" r="3" fill="#163039"/><path d="M12 27c6 10 18 10 24 0z" fill="#fff" stroke="#163039" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+const BOCA='<svg class="boca" viewBox="0 0 180 120" role="img" aria-label="Boca sorrindo com os dentes juntos, a língua escondida atrás deles e o ar saindo fininho pelo meio"><path d="M8 46Q90-6 172 46Q90 108 8 46Z" fill="#e2453c"/><path d="M24 47Q90 14 156 47Q90 86 24 47Z" fill="#5a1f2a"/><path d="M40 60Q90 80 140 60L138 52Q90 64 42 52Z" fill="#f08a9a"/><path d="M34 44Q90 22 146 44L146 49L34 49Z" fill="#fff"/><path d="M36 49L144 49L140 55Q90 68 40 55Z" fill="#eef1f3"/><path d="M62 33v16M76 29v20M90 28v21M104 29v20M118 33v16M66 49v9M82 49v12M98 49v12M114 49v9" stroke="#c9ced3" stroke-width="1.6"/><path d="M90 74c-8 10 8 16 0 26M78 76c-10 9 4 16-6 25M102 76c10 9-4 16 6 25" stroke="#0d93aa" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 const FASES=[
  {id:'sapo',nome:'Sapo',pic:'🐸',pal:[['sapo','🐸'],['saia','👗'],['sacola','🛍️'],['salsicha','🌭']],
   fr:['O sapo pula bem alto.','O sapo é verde e esperto.','O sapo mora no brejo.','O sapo adora a chuva.'],comp:['O','pula no lago.','sapo','🐸']},
@@ -152,11 +170,53 @@ const FASES=[
 const SIL=[['SA','sá'],['SE','sê'],['SI','si'],['SO','sô'],['SU','su']];
 const ETAPAS=['Sílabas','Palavras','Frases','Completar'];
 const PEDE=['Repita as sílabas','Repita as palavras','Repita as frases','Complete a frase'];
+// O que pode acontecer com o S: o que a criança fez, a dica para ela e a explicação para o adulto.
+const ERROS={
+ lingua:{nome:'A língua apareceu',oque:'A linguinha escapou para fora dos dentes.',
+  dica:'Esconde a língua atrás dos dentes, como um segredo! Fecha os dentes, faz um sorriso grande e sopra fininho: sssss.',
+  adulto:'Ceceio anterior: a língua fica entre os dentes e o S soa como o “th” do inglês. Treine na frente do espelho: dentes fechados, língua escondida, sorriso. É comum até uns 4 anos e meio.'},
+ chiado:{nome:'Saiu chiado (CH)',oque:'O S virou CH, saiu chiado.',
+  dica:'Nada de biquinho! Puxa a boca num sorriso bem largo, dentes juntinhos, e o ar sai fininho pela frente: sssss.',
+  adulto:'Troca de S por CH: a boca arredonda e a língua vai para trás. Peça sorriso largo e compare “chá” e “sá” no espelho.'},
+ t:{nome:'Saiu T',oque:'O ar parou e saiu um T.',
+  dica:'O S não para! Deixa o ar sair comprido, como um pneu murchando: sssss. Depois junta com o resto da palavra.',
+  adulto:'Troca de S por T: o ar é interrompido. Treine o S comprido sozinho e depois emende na vogal (sssss… apo). Truque: falar um T e continuar soprando, “tsssss”, até sobrar só o S.'},
+ z:{nome:'Saiu com voz (Z)',oque:'O S saiu com voz, parecendo Z.',
+  dica:'Põe a mão no pescoço! No S a garganta fica quietinha, sem tremer. É só ar, como quem conta um segredo: sssss.',
+  adulto:'Troca de S por Z (sonorização): a garganta vibra. Com a mão no pescoço, mostre que no Z treme e no S não.'},
+ lado:{nome:'Saiu molhado, pelos lados',oque:'O ar escapou pelos lados da boca.',
+  dica:'O ar tem que sair pelo meio, como num canudinho! Ponta da língua atrás dos dentes de baixo, dentes fechados, e sopra fininho bem no meio: sssss.',
+  adulto:'Ceceio lateral: o som fica “molhado” porque o ar escapa pelos lados da língua. Não faz parte do desenvolvimento esperado: vale contar para a fono, que costuma tratar esse tipo com mais cuidado.'},
+ f:{nome:'Saiu F',oque:'O S virou F.',
+  dica:'Não morde o lábio! Sorriso grande, dentes juntinhos, língua escondida, e sopra: sssss.',
+  adulto:'Troca de S por F: o lábio de baixo encosta nos dentes de cima. O sorriso largo afasta o lábio.'},
+ sumiu:{nome:'O S sumiu',oque:'O S ficou escondido e não apareceu.',
+  dica:'Começa com a cobrinha! Primeiro sssss, bem comprido, e depois o resto da palavra.',
+  adulto:'Omissão: a criança pula o S. Alongue o S antes da vogal (sssss… apo) e vá encurtando a cada tentativa.'},
+ geral:{nome:'Não sei dizer',oque:'Vamos lembrar como se faz o S.',
+  dica:'Sorriso grande, dentes juntinhos, língua escondida atrás dos dentes, e o ar sai fininho pelo meio: sssss.',
+  adulto:'Os quatro passos estão em “Como fazer o S?”, logo abaixo. Se o S continuar diferente, anote o que ouviu para contar à fono.'},
+ outro:{oque:'Não entendi direito a palavra.',
+  dica:'Vamos de novo, bem devagar e pertinho! Sorriso, dentes juntinhos e: sssss.',
+  adulto:'O microfone entendeu outra palavra. Pode ser barulho ou o som saiu diferente: confira de ouvido e, se quiser, toque em “Errou o S” para escolher o que aconteceu.'},
+ resto:{oque:'O S apareceu! Só o resto da palavra ficou diferente.',
+  dica:'O S está ótimo! Agora fala a palavra inteirinha, bem devagar.',
+  adulto:'O começo com S foi reconhecido, mas o resto da palavra não. Peça para repetir devagar.'}
+};
+const ESCOLHA=['lingua','chiado','t','z','lado','f','sumiu','geral'];
+const PASSOS=[['Sorriso grande:','a boca fica larga, sem biquinho.'],['Dentes juntinhos:','os de cima encostam nos de baixo.'],['Língua escondida:','a ponta fica atrás dos dentes, nunca para fora.'],['Ar fininho pelo meio:','sssss, como a cobra. A garganta não treme.']];
+const AJUDA='<div class="passos">'+BOCA+'<ol>'+PASSOS.map(p=>'<li><b>'+p[0]+'</b> '+p[1]+'</li>').join('')+'</ol></div>'+
+ '<p class="nota">Para o adulto: elogie as tentativas e não corrija toda palavra; é melhor treinar pouco e sempre. Se o S sair “molhado”, com o ar escapando pelos lados, ou se as trocas continuarem depois dos 4 ou 5 anos, converse com a fono. Dicas baseadas em orientações de fonoaudiologia: '+
+ '<a href="https://www.alderhey.nhs.uk/conditions/patient-information-leaflets/producing-s-lisp-advice/">Alder Hey</a>, '+
+ '<a href="https://www.goldcoast.health.qld.gov.au/sites/default/files/ways-to-help-me-say-s.pdf">Gold Coast Health</a>, '+
+ '<a href="https://expressable.com/learning-center/lisps/the-four-different-types-of-lisps-and-how-to-correct-them">Expressable</a> e '+
+ '<a href="https://ericasitta.wordpress.com/2013/06/16/estimulacao-do-fonema-s/">Estimulação do fonema /s/</a>.</p>';
 const KEY='treinoS.v1';
 const app=document.getElementById('app');
 const temVoz='speechSynthesis' in window;
-let S={tot:0,best:{},tela:'home',cur:null};
+let S={tot:0,best:{},tela:'home',cur:null},ajudaAberta=false;
 
+function esc(t){return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify({tot:S.tot,best:S.best}))}catch(e){}}
 function carregar(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.tot)S.tot=d.tot;if(d.best)S.best=d.best}catch(e){}}
 function vozBR(){try{const v=speechSynthesis.getVoices();return v.find(x=>/pt[-_]BR/i.test(x.lang))||v.find(x=>/^pt/i.test(x.lang))}catch(e){return null}}
@@ -178,6 +238,8 @@ function toca(seq){
     pega(id).then(u=>{if(meu!==vez)return;som.src=u;som.onended=prox;return som.play()}).catch(falha)};
   prox();
 }
+// Dicas novas não têm áudio gravado: a voz do aparelho lê o texto (sem o "sssss", que ela soletraria).
+function diz(t){vez++;try{som.onended=null;som.pause()}catch(e){}fala(t.replace(/:?\s*s{3,}[.!]?/gi,'.').replace(/\.\./g,'.'))}
 let dic=null,ouvindo=false,ouvido='',casou=false,timer=0;
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
 function norm(t){return (' '+t+' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\b5\b/g,'cinco').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')}
@@ -185,42 +247,58 @@ function alvo(){const c=S.cur,f=FASES[c.f],it=itens(f,c.e)[c.i];
   if(c.e===1)return it[0];if(c.e===3)return it[2];
   if(c.e===2){const p=f.pal.find(p=>norm(it).includes(' '+norm(p[0]).trim()+' '));return p?p[0]:it.split(' ')[1]}return null}
 function confere(t){const c=S.cur,n=norm(t);
-  if(c.e===0){const v=SIL[c.i][0][1].toLowerCase();return n.split(' ').some(w=>new RegExp('^[scz]'+v).test(w))}
+  if(c.e===0){const v=SIL[c.i][0][1].toLowerCase(),re=new RegExp('^(ss?'+(/[ei]/.test(v)?'|c':'')+')'+v);return n.split(' ').some(w=>re.test(w))}
   return n.includes(' '+norm(alvo()).trim()+' ')}
+// Quando a palavra ouvida não confere, compara com o alvo para descobrir o que entrou no lugar do S.
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+function analisa(t){const c=S.cur,a=c.e===0?SIL[c.i][0].toLowerCase():norm(alvo()).trim().split(' ')[0],resto=a.slice(1),lim=resto.length<4?0:1;let b=null;
+  for(const w of norm(t).trim().split(' '))for(let k=0;k<=Math.min(3,w.length);k++){const d=lev(w.slice(k),resto);if(d<=lim&&(!b||d<b.d))b={d,p:w.slice(0,k)}}
+  if(!b)return 'outro';const p=b.p;
+  if(!p)return 'sumiu';
+  if(/^ss?$/.test(p)||(p==='c'&&/^[ei]/.test(resto)))return 'resto';
+  if(/^(t|d)/.test(p))return 't';
+  if(/^(ch|x|sh|j|g)/.test(p))return 'chiado';
+  if(/^z/.test(p))return 'z';
+  if(/^(f|v)/.test(p))return 'f';
+  return 'outro'}
 function micBotao(){const b=document.getElementById('falar');if(b){b.classList.toggle('on',ouvindo);b.lastChild.textContent=ouvindo?'Escutando...':'Falar'}}
 function balao(t){const bl=document.getElementById('balao');if(bl)bl.lastChild.textContent=t;if(S.cur)S.cur.msg=t}
-function acertou(){const k=Math.floor(Math.random()*OKS.length);S.cur.pts++;S.tot++;S.cur.msg=OKS[k];guardar();estrela();avanca([['ok-'+k,OKS[k]]])}
+function mostra(id){const el=document.getElementById(id);if(el)el.scrollIntoView({block:'nearest'})}
+function acertou(){const c=S.cur,k=Math.floor(Math.random()*OKS.length),id=c.e+'-'+c.i;c.feito=c.feito||{};
+  if(!c.feito[id]){c.feito[id]=1;c.pts++;S.tot++;guardar()}c.msg=OKS[k];estrela();avanca([['ok-'+k,OKS[k]]])}
+function ouviCerto(t){Object.assign(S.cur,{erro:null,pergunta:false,sugere:true,msg:'Ouvi “'+t+'”! Adulto: se o S saiu sorrindo, com a língua escondida, toque em Acertou.'});render(false);mostra('marca');diz('Isso! Ouvi '+t+'.')}
+function mostraErro(k,ouvi){Object.assign(S.cur,{erro:{t:k,ouvi:ouvi||''},pergunta:false,sugere:false,msg:ouvi?'Ouvi: '+ouvi:'Vamos ajeitar o S juntos!'});render(false);mostra('erro');diz(ERROS[k].oque+' '+ERROS[k].dica)}
 function ligaDic(d){dic=d;
   d.onPartial(({text})=>{if(ouvindo&&text)balao('Ouvi: '+ouvido+' '+text)});
-  d.onFinal(({text,alts})=>{if(!ouvindo||!text)return;ouvido=(ouvido+' '+text).trim();balao('Ouvi: '+ouvido);
-    if(S.tela==='treino'&&confere(ouvido+' '+(alts||''))){casou=true;ouvindo=false;clearTimeout(timer);d.stop().catch(()=>{});acertou()}});
+  d.onFinal(({text})=>{if(!ouvindo||!text)return;ouvido=(ouvido+' '+text).trim();balao('Ouvi: '+ouvido);
+    if(S.tela==='treino'&&confere(ouvido)){casou=true;ouvindo=false;clearTimeout(timer);d.stop().catch(()=>{});ouviCerto(ouvido)}});
   d.onState(({state})=>{if(state==='listening'){ouvindo=true;micBotao();return}
     const era=ouvindo;ouvindo=false;clearTimeout(timer);micBotao();
-    if(era&&!casou&&S.tela==='treino'){if(ouvido){S.cur.msg=DENOVO;balao('Ouvi: '+ouvido+'. '+DENOVO);falaAtual([['denovo',DENOVO]])}else balao('Não ouvi nada. Toque em Falar e fale pertinho.')}});
-  if(S.tela==='treino')render()}
+    if(era&&!casou&&S.tela==='treino'){if(ouvido)mostraErro(analisa(ouvido),ouvido);else balao('Não ouvi nada. Toque em Falar e fale pertinho.')}});
+  if(S.tela==='treino')render(false)}
 function falar(){if(!dic)return;
   if(ouvindo){dic.stop().catch(()=>{});return}
   try{vez++;som.onended=null;som.pause();if(temVoz)speechSynthesis.cancel()}catch(e){}
   ouvido='';casou=false;ouvindo=true;micBotao();balao('Pode falar!');
-  dic.start().catch(()=>{ouvindo=false;micBotao();balao('O microfone não foi liberado. Use os botões de baixo.')});
+  dic.start().catch(()=>{ouvindo=false;micBotao();balao('O microfone não foi liberado. Toque no cadeado ao lado do endereço e permita o microfone, ou use os botões de baixo.')});
   clearTimeout(timer);timer=setTimeout(()=>{if(ouvindo)dic.stop().catch(()=>{})},7000)}
 function estrela(){const p=document.createElement('div');p.className='pop';p.textContent='★';document.body.appendChild(p);setTimeout(()=>p.remove(),900)}
 function fala(t){if(!temVoz)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.78;u.pitch=1.1;const v=vozBR();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function pic(p){return p.startsWith('<svg')?p:p==='5'?'<span class="num">5</span>':'<span>'+p+'</span>'}
 function max(f){return 5+f.pal.length+f.fr.length+1}
 function itens(f,e){return e===0?SIL:e===1?f.pal:e===2?f.fr:[f.comp]}
-function marcaFrase(f,t){const ws=f.pal.map(p=>p[0].replace('-','\\-'));return t.replace(new RegExp('('+ws.join('|')+')','i'),'<span class="r">$1</span>')}
+function marcaFrase(f,t){const ws=f.pal.map(p=>p[0]).sort((a,b)=>b.length-a.length).map(w=>w.replace('-','\\-'));return t.replace(new RegExp('('+ws.join('|')+')','i'),'<span class="r">$1</span>')}
 function primeira(w){return '<span class="r">'+w[0]+'</span>'+w.slice(1)}
 function textoFala(f,e,it,rev){return e===0?it[1]:e===1?it[0]:e===2?it:(rev?it[0]+' '+it[2]+' '+it[1]:'Complete a frase. '+it[0]+'... '+it[1])}
 
 function home(){
   app.innerHTML='<div class="wrap"><h2 style="font-size:32px">Escolha uma fase</h2><p class="sub">São as mesmas palavras do caderno da fono.</p><div class="fases">'+
-  FASES.map((f,i)=>{const b=S.best[f.id]||0;return '<button class="fase'+(b?' ok':'')+'" data-f="'+i+'"><span class="pic">'+pic(f.pic)+'</span><b>'+f.nome+'</b><small><span class="star">★</span> '+b+' de '+max(f)+'</small></button>'}).join('')+
+  FASES.map((f,i)=>{const b=Math.min(S.best[f.id]||0,max(f));return '<button class="fase'+(b?' ok':'')+'" data-f="'+i+'"><span class="pic">'+pic(f.pic)+'</span><b>'+f.nome+'</b><small><span class="star">★</span> '+b+' de '+max(f)+'</small></button>'}).join('')+
   '</div>'+
-  '<p class="adulto">Para o adulto: as estrelas ficam guardadas só neste aparelho. <button id="zerar">Zerar estrelas</button></p></div>';
+  '<p class="adulto">Para o adulto: o microfone reconhece a palavra e avisa trocas como T, CH ou Z, mas não percebe se a língua escapou entre os dentes. Por isso a estrela é sempre você que dá, tocando em “Acertou”. O microfone funciona no Chrome. As estrelas ficam guardadas só neste aparelho. <button id="zerar">Zerar estrelas</button></p></div>';
 }
 function treino(){
-  const c=S.cur,f=FASES[c.f],its=itens(f,c.e),it=its[c.i];
+  const c=S.cur,f=FASES[c.f],its=itens(f,c.e),it=its[c.i],er=c.erro&&ERROS[c.erro.t];
   let corpo;
   if(c.e===0)corpo='<div class="txt sil">'+it[0]+'</div>';
   else if(c.e===1)corpo='<div class="pic">'+pic(it[1])+'</div><div class="txt">'+primeira(it[0].toUpperCase())+'</div>';
@@ -228,11 +306,16 @@ function treino(){
   else corpo='<div class="txt fr comp">'+it[0]+' <span class="vazio'+(c.rev?' cheio':'')+'"><span class="vpic">'+pic(it[3])+'</span>'+(c.rev?'<span class="r">'+it[2]+'</span>':'')+'</span> '+it[1]+'</div>';
   app.innerHTML='<div class="wrap"><div class="bar"><button class="voltar" id="voltar">‹ Fases</button><h2>Fase '+f.nome+'</h2><span class="tot" style="margin:0;background:var(--card);border:2px solid var(--line)"><span class="star">★</span> '+c.pts+'</span></div>'+
   '<ol class="etapas">'+ETAPAS.map((n,i)=>'<li class="'+(i===c.e?'at':i<c.e?'ok':'')+'"><button data-e="'+i+'">'+n+'</button></li>').join('')+'</ol>'+
-  '<p class="balao" id="balao">'+SAPINHO+'<span>'+(c.msg||PEDE[c.e])+'</span></p><div class="card">'+corpo+'</div>'+
+  '<p class="balao" id="balao">'+SAPINHO+'<span>'+esc(c.msg||PEDE[c.e])+'</span></p><div class="card">'+corpo+'</div>'+
+  (er?'<div class="erro" id="erro">'+(c.erro.ouvi?'<p class="eq">Ouvi: <b>'+esc(c.erro.ouvi)+'</b></p>':'')+'<h3>'+er.oque+'</h3><p class="ed">'+er.dica+'</p>'+
+    '<div class="acoes"><button class="ouvir" id="tentar">Tentar de novo</button><button class="mostrar" id="dicaouvir">Ouvir a dica</button></div>'+
+    '<p class="ea"><b>Para o adulto:</b> '+er.adulto+'</p></div>':'')+
   '<div class="dots">'+its.map((_,i)=>'<i class="'+(i<c.i?'f':i===c.i?'a':'')+'"></i>').join('')+'</div>'+
   '<div class="acoes"><button class="ouvir" id="ouvir">Ouvir</button>'+(dic?'<button class="falar" id="falar">'+MIC+'<span>Falar</span></button>':'')+(c.e===3&&!c.rev?'<button class="mostrar" id="mostrar">Mostrar a palavra</button>':'')+'</div>'+
-  '<p class="dica">'+SORRI+'Dica da fono: fale o S fazendo sorriso.</p>'+
-  '<p class="lbl">Para o adulto marcar</p><div class="marca"><button class="m-ok" data-m="ok">Acertou ★</button><button class="m-q" data-m="q">Quase</button><button class="m-n" data-m="n">De novo</button></div></div>';
+  '<details class="ajuda" id="ajuda"'+(ajudaAberta?' open':'')+'><summary>'+SORRI+'<u>Como fazer o S? Dica da fono</u></summary>'+AJUDA+'</details>'+
+  '<p class="lbl">Para o adulto marcar</p><div class="marca" id="marca"><button class="m-ok'+(c.sugere?' brilha':'')+'" data-m="ok">Acertou ★</button><button class="m-q" id="errou">Errou o S</button><button class="m-n" id="pular">Pular ›</button></div>'+
+  (c.pergunta?'<div class="pergunta" id="pergunta"><p>O que aconteceu com o S?</p><div class="chips">'+ESCOLHA.map(k=>'<button data-x="'+k+'">'+ERROS[k].nome+'</button>').join('')+'</div></div>':'')+
+  '</div>';
 }
 function fim(){
   const c=S.cur,f=FASES[c.f];
@@ -241,15 +324,16 @@ function fim(){
   ch.innerHTML=Array.from({length:24},(_,i)=>'<span style="left:'+(i*4.2)+'%;animation-delay:'+(i%6)*.25+'s">★</span>').join('');
   document.body.appendChild(ch);setTimeout(()=>ch.remove(),4200);
 }
-function render(){document.body.dataset.tela=S.tela;document.getElementById('tot').textContent=S.tot;S.tela==='home'?home():S.tela==='treino'?treino():fim();window.scrollTo(0,0)}
+function render(topo=true){document.body.dataset.tela=S.tela;document.getElementById('tot').textContent=S.tot;S.tela==='home'?home():S.tela==='treino'?treino():fim();if(topo)window.scrollTo(0,0)}
 function falaAtual(pre){const c=S.cur,f=FASES[c.f];const id=c.e===0?'sil-'+c.i:c.e===1?'pal-'+f.id+'-'+c.i:c.e===2?'fr-'+f.id+'-'+c.i:'comp-'+f.id+'-'+(c.rev?'r':'q');toca((pre||[]).concat([[id,textoFala(f,c.e,itens(f,c.e)[c.i],c.rev)]]))}
-function comeca(i){S.cur={f:i,e:0,i:0,pts:0,rev:false,msg:INTRO[0]};S.tela='treino';render();falaAtual([['intro-0',INTRO[0]]])}
+function comeca(i){S.cur={f:i,e:0,i:0,pts:0,rev:false,msg:INTRO[0],feito:{}};S.tela='treino';render();falaAtual([['intro-0',INTRO[0]]])}
 function avanca(pre){
-  const c=S.cur,f=FASES[c.f];c.i++;c.rev=false;
+  const c=S.cur,f=FASES[c.f];c.i++;Object.assign(c,{rev:false,erro:null,pergunta:false,sugere:false});
   if(c.i>=itens(f,c.e).length){c.e++;c.i=0;if(c.e<=3){pre.push(['intro-'+c.e,INTRO[c.e]]);c.msg=INTRO[c.e]}}
   if(c.e>3){S.best[f.id]=Math.max(S.best[f.id]||0,c.pts);guardar();S.tela='fim';render();toca(pre.concat([['parabens','Parabéns! Você ganhou estrelas! Muito bem!']]));return}
   render();falaAtual(pre);
 }
+app.addEventListener('toggle',ev=>{if(ev.target.id==='ajuda')ajudaAberta=ev.target.open},true);
 app.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.f){comeca(+b.dataset.f);return}
@@ -257,30 +341,32 @@ app.addEventListener('click',ev=>{
   if(b.id==='denovo'){comeca(S.cur.f);return}
   if(b.id==='falar'){falar();return}
   if(ouvindo&&dic){ouvindo=false;dic.stop().catch(()=>{})}
+  const c=S.cur;
   if(b.id==='ouvir'){falaAtual();return}
-  if(b.id==='mostrar'){S.cur.rev=true;render();falaAtual();return}
+  if(b.id==='mostrar'){c.rev=true;render(false);falaAtual();return}
   if(b.id==='zerar'){if(b.dataset.c){S.tot=0;S.best={};guardar();render()}else{b.dataset.c='1';b.textContent='Toque de novo para confirmar'}return}
-  if(b.dataset.e){const e=+b.dataset.e;Object.assign(S.cur,{e,i:0,rev:false,msg:INTRO[e]});render();falaAtual([['intro-'+e,INTRO[e]]]);return}
+  if(b.dataset.e){const e=+b.dataset.e;Object.assign(c,{e,i:0,rev:false,erro:null,pergunta:false,sugere:false,msg:INTRO[e]});render();falaAtual([['intro-'+e,INTRO[e]]]);return}
   if(b.dataset.m==='ok'){acertou();return}
-  if(b.dataset.m==='q'){S.cur.msg=QUASE;avanca([['quase',QUASE]]);return}
-  if(b.dataset.m==='n'){S.cur.msg=DENOVO;const bl=document.getElementById('balao');if(bl)bl.lastChild.textContent=DENOVO;falaAtual([['denovo',DENOVO]]);return}
+  if(b.id==='errou'){c.pergunta=!c.pergunta;render(false);mostra('pergunta');return}
+  if(b.dataset.x){mostraErro(b.dataset.x,'');return}
+  if(b.id==='dicaouvir'&&c.erro){diz(ERROS[c.erro.t].dica);return}
+  if(b.id==='tentar'){Object.assign(c,{erro:null,msg:DENOVO});render(false);falaAtual([['denovo',DENOVO]]);return}
+  if(b.id==='pular'){c.msg=QUASE;avanca([['quase',QUASE]]);return}
 });
 if(temVoz){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
 function start(d){carregar();if(d&&d.tela){S.tela=d.tela;S.cur=d.cur||null;if(d.tot)S.tot=d.tot;if(d.best)S.best=d.best;if(S.tela!=='home'&&!S.cur)S.tela='home'}render()}
 try{preCarrega()}catch(e){}
-function ditadoChrome(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
-  let r=null,fp=()=>{},ff=()=>{},fs=()=>{},fim=null;
-  return{onPartial(f){fp=f},onFinal(f){ff=f},onState(f){fs=f},
-    start(){return new Promise((ok,no)=>{r=new SR();r.lang='pt-BR';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
-      r.onstart=()=>{fs({state:'listening'});ok()};
-      r.onresult=e=>{let p='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];
-        if(x.isFinal){const al=Array.from(x).map(a=>a.transcript);ff({text:al[0],alts:al.slice(1).join(' ')})}else p+=x[0].transcript}
-        if(p)fp({text:p})};
-      r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')no(e.error)};
-      r.onend=()=>{fs({state:'idle',reason:'stopped'});if(fim){fim();fim=null}};
-      try{r.start()}catch(e){no(e)}})},
-    stop(){return new Promise(ok=>{if(!r)return ok();fim=ok;try{r.stop()}catch(e){ok()}})}}}
-try{if(window.claude?.use)window.claude.use('dictation').then(d=>{if(d)ligaDic(d)}).catch(()=>{});else{const d=ditadoChrome();if(d)ligaDic(d)}}catch(e){}
+// Microfone pelo reconhecimento de voz do próprio navegador (Chrome, Edge, Samsung Internet).
+function vozNativa(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let r=null;const cb={};
+  return{onPartial:f=>{cb.p=f},onFinal:f=>{cb.f=f},onState:f=>{cb.s=f},
+    start(){return new Promise((ok,no)=>{const x=new SR();r=x;x.lang='pt-BR';x.interimResults=true;x.continuous=false;x.maxAlternatives=1;
+      x.onstart=()=>{cb.s&&cb.s({state:'listening'});ok()};
+      x.onresult=e=>{let parc='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal){cb.f&&cb.f({text:t})}else parc+=t}if(parc&&cb.p)cb.p({text:parc})};
+      x.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))no(new Error('not_granted'))};
+      x.onend=()=>{if(r===x)r=null;cb.s&&cb.s({state:'idle',reason:'stopped'})};
+      try{x.start()}catch(e){no(e)}})},
+    stop(){try{r&&r.stop()}catch(e){}return Promise.resolve()}}}
+try{const v=vozNativa();if(v)ligaDic(v)}catch(e){}
 window.claude?.hot?.snapshot?.(()=>({tot:S.tot,best:S.best,tela:S.tela,cur:S.cur}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
